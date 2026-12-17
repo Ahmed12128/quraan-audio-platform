@@ -1,0 +1,99 @@
+generator client{
+    provider = "prisma-client-js"
+}
+
+datasource db{
+    provider = "postgresql"
+}
+
+enum RevelationType {
+    meccah
+    madinah
+}
+
+enum RecitationStyle {
+    murattal
+    mujawwad
+}
+
+enum PlaybackMode {
+    verse_by_verse
+    full_surah
+}
+
+model Surah {
+    id              Int             @id @default(autoincrement())
+    number          Int             @unique
+    nameAr          String          @map("name_ar")
+    nameEn          String          @map("name_en")
+    ayaCount        Int             @map("ayah_count") 
+    revelationType  RevelationType  @map("revelation_type")
+
+    ayahs Ayah[]
+    @@map("surahs")
+}
+
+model Ayah {
+    id                  Int @id @default(autoincrement())
+    surahId             Int @map("surah_id")
+    juzNumber           Int @map("juz_number")
+    ayahNumberInSurah   Int @map("ayah_number_in_surah")
+    globalAyahNumber    Int @unique @map("global_ayah_number")
+    textUthmani         String @map("text_uthmani")
+    textClean           String @map("text_clean")
+    pageNumber          Int @map("page_number")
+
+    surah Surah @relation(fields: [surahId], references: [id], onDelete: Cascade)
+
+    timings AyahTiming[]
+
+    @@unique([surahId, ayahNumberInSurah])
+    @@index([surahId])
+    @@index([textClean])
+
+    @@map("ayahs")
+}
+
+model Reciter {
+    id              Int @id @default(autoincrement())
+    slug            String @unique
+    nameAr          String @map("name_ar")
+    nameEn          String @map("name_en")
+    isActive        Boolean @default(true) @map("isActive")
+    recitations     Recitation[]
+
+    @@map("reciters")
+}
+
+model Recitation {
+    id              Int @id @default(autoincrement())
+    reciterId       Int @map("reciter_id")
+    style           RecitationStyle 
+    riwayah         String
+    playbackMode    PlaybackMode @map("playback_mode")
+    audioBaseUrl    String? @map("audio_base_url")
+    urlPattern      String @map("url_pattern")
+    hasTimestamps   Boolean @default(false) @map("has_timestamps")
+    timings         AyahTiming[]
+    reciter         Reciter @relation(fields: [reciterId], references: [id], onDelete: Cascade)
+
+    @@index([reciterId])
+    @@index([style])
+    @@map("recitations")
+}
+
+model AyahTiming {
+    id              Int @id @default(autoincrement())
+    ayahId          Int @map("ayah_id")
+    recitationId    Int @map("recitation_id")
+    startMs         Int @map("start_ms")
+    endMs           Int @map("end_ms")
+
+    ayah            Ayah @relation(fields: [ayahId], references: [id], onDelete: Cascade)
+    recitation      Recitation @relation(fields: [recitationId], references: [id], onDelete: Cascade)
+
+    @@unique([recitationId, ayahId])
+    @@index([recitationId])
+    @@index([ayahId])
+    @@map("ayah_timings")
+}
