@@ -7,8 +7,8 @@ datasource db{
 }
 
 enum RevelationType {
-    meccah
-    madinah
+    Meccan
+    Medinan
 }
 
 enum RecitationStyle {
@@ -26,7 +26,7 @@ model Surah {
     number          Int             @unique
     nameAr          String          @map("name_ar")
     nameEn          String          @map("name_en")
-    ayaCount        Int             @map("ayah_count") 
+    ayahCount        Int             @map("ayah_count") 
     revelationType  RevelationType  @map("revelation_type")
 
     ayahs Ayah[]
