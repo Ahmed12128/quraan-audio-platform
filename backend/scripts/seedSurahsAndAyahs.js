@@ -1,19 +1,12 @@
 import dotenv from "dotenv";
 import prisma from '../src/config/db.js'
-
+import { normalizeArabic } from "../src/utils/normalizeArabic.js";
 dotenv.config();
 
 const UTHMANI_URL = "https://api.alquran.cloud/v1/quran/quran-uthmani";
 const CLEAN_URL = "https://api.alquran.cloud/v1/quran/quran-simple-clean";
 
-function normalizeArabic(text) {
-    return text
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // strip tashkeel & tatweel
-    .replace(/[أإآٱ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه')
-    .trim();
-}
+
 
 async function fetchEdition(url) {
     const res = await fetch(url);
@@ -46,6 +39,7 @@ async function main() {
             where: {number: surah.number},
             update: {
                 nameAr: surah.name,
+                nameArNormalized: normalizeArabic(surah.name),
                 nameEn: surah.englishName,
                 revelationType: revelationType,
                 ayahCount: surah.ayahs.length
@@ -90,7 +84,7 @@ async function main() {
 
 main().catch((err)=>{
     console.error('send failed', err);
-    process.exit(1);
+    process.exitCode = 1;
 }).finally(async ()=>{
     await prisma.$disconnect();
 });

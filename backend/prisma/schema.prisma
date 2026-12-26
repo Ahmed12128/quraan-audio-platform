@@ -22,12 +22,13 @@ enum PlaybackMode {
 }
 
 model Surah {
-    id              Int             @id @default(autoincrement())
-    number          Int             @unique
-    nameAr          String          @map("name_ar")
-    nameEn          String          @map("name_en")
-    ayahCount        Int             @map("ayah_count") 
-    revelationType  RevelationType  @map("revelation_type")
+    id                  Int             @id @default(autoincrement())
+    number              Int             @unique
+    nameAr              String          @map("name_ar")
+    nameArNormalized    String          @map("name_ar_normalized")
+    nameEn              String          @map("name_en")
+    ayahCount           Int             @map("ayah_count") 
+    revelationType      RevelationType  @map("revelation_type")
 
     ayahs Ayah[]
     @@map("surahs")

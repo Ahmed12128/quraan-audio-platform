@@ -1,9 +1,22 @@
+import prisma from '../config/db.js'
+import { normalizeArabic } from '../utils/normalizeArabic.js';
 export const getAllSurahs = async (req, res, next) => {
     try {
       const { search } = req.query;
+      const surahs = await prisma.Surah.findMany({
+        where: search?{
+            OR: [
+              {nameArNormalized: {contains: normalizeArabic(search), mode: "insensitive"}},
+              {nameEn: {contains: search, mode: "insensitive"}}
+            ],
+          }: {},
+        orderBy: {
+          number: "asc"
+        }
+      })
       res.status(200).json({
         success: true,
-        data: [],
+        data: surahs,
         meta: { search: search || null },
       });
     } catch (err) {
