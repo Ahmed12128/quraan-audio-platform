@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { searchAyahs} from '../../controllers/ayahControllers';
+import { searchAyahs} from '../../controllers/ayahControllers.js';
 
 const router = Router();
 

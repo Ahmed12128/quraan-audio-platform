@@ -67,7 +67,7 @@ npm install
 npm run dev
 ```
 
-Set `VITE_API_BASE_URL` if the API is hosted somewhere other than `http://localhost:5000/api/v1`.
+Set `VITE_API_BASE_URL` if the API is hosted somewhere other than `http://localhost:5001/api/v1`.
 
 ## API overview
 

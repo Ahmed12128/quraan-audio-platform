@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getAllSurahs, getSurahPlayback } from '../../controllers/surahController.js';
+import { getAllSurahs, getSurahPlayback } from '../../controllers/surahControllers.js';
 
 const router = Router();
 
