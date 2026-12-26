@@ -1,22 +1,93 @@
-# Ayah Quran Audio
+# Sukoon — Quran Audio Platform
 
-A React and Express application for browsing Quran surahs, searching ayah text, and listening to seeded recitations.
+Sukoon is a full-stack web application for browsing Quran surahs, searching ayah text, and accessing recitations. It is designed around a calm, Arabic-first listening experience.
 
-## Requirements
+**Project status:** In active development.
+
+## Current scope
+
+- Surah and ayah catalog with PostgreSQL-backed data.
+- Reciter catalog and recitation playback lookup.
+- Ayah text search using substring matching.
+- React frontend and a versioned Express REST API.
+- Database migrations and seed scripts for local development.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, Vite |
+| Backend | Node.js, Express |
+| Database | PostgreSQL 16 |
+| ORM | Prisma |
+| Local infrastructure | Docker Compose |
+
+## Getting started
+
+### Requirements
 
 - Node.js 20 or newer
-- PostgreSQL 16
+- Docker and Docker Compose (or a locally running PostgreSQL 16 instance)
 
-## Local setup
+### 1. Start the database
 
-1. Start PostgreSQL using `docker compose -f backend/docker-compose.yaml up -d`.
-2. Create `backend/.env` with `DATABASE_URL="postgresql://postgres:password@localhost:5432/quran_audio?schema=public"` and `PORT=5000`.
-3. From `backend`, run `npm install`, `npx prisma migrate deploy`, then seed the catalog with `node scripts/seedSurahsAndAyahs.js` and `node scripts/seedReciters.js`.
-4. Start the API from `backend` with `npm run dev`.
-5. From `frontend/my-app`, run `npm install` and `npm run dev`. Set `VITE_API_BASE_URL` if the API is hosted somewhere other than `http://localhost:5000/api/v1`.
+From the repository root:
 
-API health is available at `/health`. The versioned API exposes `/api/v1/surahs`, `/api/v1/reciters`, `/api/v1/surahs/:surahNumber/playback`, and `/api/v1/ayahs/search?q=...`.
+```bash
+docker compose -f backend/docker-compose.yaml up -d
+```
 
-## Current scope and follow-up
+Create a local `backend/.env` file:
 
-The catalog and playback lookup flow are implemented. Timing ingestion is still empty, so verse synchronization is unavailable. Search currently uses substring matching and should move to PostgreSQL full-text/trigram indexing for larger datasets. The API also needs automated coverage, stricter CORS configuration, and deployment-specific environment/secrets management before production use.
+```dotenv
+DATABASE_URL="postgresql://postgres:password@localhost:5432/quran_audio?schema=public"
+PORT=5000
+```
+
+The values above are local development examples. Use your own credentials for deployed environments and never commit real secrets.
+
+### 2. Install and seed the backend
+
+```bash
+cd backend
+npm install
+npx prisma migrate deploy
+node scripts/seedSurahsAndAyahs.js
+node scripts/seedReciters.js
+npm run dev
+```
+
+### 3. Start the frontend
+
+In a separate terminal, from the repository root:
+
+```bash
+cd frontend/my-app
+npm install
+npm run dev
+```
+
+Set `VITE_API_BASE_URL` if the API is hosted somewhere other than `http://localhost:5001/api/v1`.
+
+## API overview
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | API health check |
+| GET | `/api/v1/surahs` | Browse Surah catalog |
+| GET | `/api/v1/reciters` | Browse reciter catalog |
+| GET | `/api/v1/surahs/:surahNumber/playback` | Look up available playback data |
+| GET | `/api/v1/ayahs/search?q=...` | Search Ayah text |
+
+## Roadmap
+
+- Complete the frontend browsing, search, and playback experience.
+- Implement timing ingestion and verse-level synchronization; timing ingestion is currently empty.
+- Improve search with PostgreSQL full-text or trigram indexing.
+- Add automated API tests.
+- Tighten CORS configuration and production environment management.
+- Verify Quran text integrity and recitation usage permissions before public release.
+
+## Author
+
+[Ahmed Hesham Rashad](https://github.com/Ahmed12128)
