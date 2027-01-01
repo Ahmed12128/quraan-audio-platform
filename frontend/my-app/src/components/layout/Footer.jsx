@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import '../../App.css';
+import '../../index.css';
 
 function Footer() {
   const [count, setCount] = useState(0);
