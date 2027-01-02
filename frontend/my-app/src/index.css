@@ -16,11 +16,11 @@
 :root {
   --primary:#1B5E4A;
   --text: #1C2320;
-  --text-h: #000000;
-  --bg: #121514;
-  --border: #28302D;
-  --surface-bg: #1A1F1D;
-  --accent: #B08D4C;
+  --text-h: #5E6662;
+  --bg: #ECE8DF;
+  --border: #E2DDD2;
+  --surface-bg: #F1EDE4;
+  --accent: #C9A96E;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -53,7 +53,7 @@
 
 @font-face {
   font-family: Arabic-uthmani;
-  src: url("./assets/fonts/KFGQPC\ Uthmanic\ Script\ HAFS\ Regular.otf");
+  src: url("./assets/fonts/KFGQPC Uthmanic Script HAFS Regular.otf");
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -73,6 +73,7 @@
 
 body {
   margin: 0;
+  font-family: var(--font-quran);
 }
 
 #root {
