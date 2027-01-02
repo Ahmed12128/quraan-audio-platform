@@ -37,11 +37,11 @@ function SurahList(){
     if(loading)return <p>loading...</p>
     if(error) return <h1>Error: {error}</h1>
     return(
-        <>
+        <div className="flex  flex-col gap-5">
             {surahs.map((surah)=>(
                 <SurahCard key={surah.id} surah= {surah}/>
             ))}
-        </>
+        </div>
     )
 }
 

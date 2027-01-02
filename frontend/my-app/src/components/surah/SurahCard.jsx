@@ -1,9 +1,11 @@
+import { Link } from "react-router";
+
 function SurahCard(props) {
     return(
-        <div className="flex flex-row justify-between p-7 bg-surface m-2 width-full">
-            <div className="right flex gap-3 flex-row ">
-                <div className="number flex items-center w-7 h-7 justify-center bg-accent"> {props.surah.number} </div>
-                <div className="data flex flex-col gap-2">
+        <Link to= {`/surahs/${props.surah.number}`} className="flex flex-row justify-between p-7 bg-surface m-2 rounded-lg w-full">
+            <div className="right flex gap-5 items-center flex-row ">
+                <div className="number rounded flex items-center w-7 h-7 justify-center bg-accent"> {props.surah.number} </div>
+                <div className="data flex flex-col gap-2 text-right text-lg">
                     <div className="name"> {props.surah.nameAr} </div>
                     <div className="flex items-center gap-3">
                         <div className="rev">{props.surah.revelationType==="Meccan"? "مكية": "مدنية"}</div>
@@ -22,7 +24,7 @@ function SurahCard(props) {
                         </div>
                     </div>
                 </div>
-        </div>
+        </Link>
     )
 }
 export default SurahCard;

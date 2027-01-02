@@ -55,8 +55,8 @@ function SearchModel() {
       id="surah-search" 
       value={query} onChange={(e)=>{setQuery(e.target.value)}} />
       <div className="cta flex justify-center gap-3 ">
-        <Link to='/' >قائمة القراء</Link>
-        <Link to= "/surahs" >قائمة السور</Link>
+        <Link className='text-foreground hover:text-background bg-accent hover:bg-foreground transition-all duration-300 rounded-2xl p-4' to='/' >قائمة القراء</Link>
+        <Link className='text-foreground hover:text-background bg-accent hover:bg-foreground transition-all duration-300 rounded-2xl p-4' to= "/surahs" >قائمة السور</Link>
         
       </div>
       <div>

@@ -3,7 +3,6 @@ import '../../index.css';
 import quraan from "../../assets/quraan.svg"
 import logo from "../../assets/logo.svg"
 function NavBar() {
-  const [count, setCount] = useState(0);
 
   return (
     <div className="app-container flex flex-row items-center w-full h-35">
